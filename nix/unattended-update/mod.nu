@@ -1,19 +1,13 @@
 export def main [
   image? = `~/.update.png`
 ] {
-  let display = job spawn {
-    try {
-      fbv $image
-    } catch {
-      panic unattended_update::image_failiure
-    }
-  }
+  sudo -b fbv $image
   cd /etc/nixos
   nix flake update
   try {
       nh os boot
   } catch {
-    job kill $display
+    pkill sudo
     panic unattended_update::build_failiure
   }
   systemctl poweroff
