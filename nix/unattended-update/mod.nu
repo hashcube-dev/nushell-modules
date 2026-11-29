@@ -8,7 +8,7 @@ export def main [
       panic unattended_update::image_failiure
     }
   }
-  cd etc/nixos
+  cd /etc/nixos
   nix flake update
   try {
       nh os boot
