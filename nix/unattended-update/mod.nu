@@ -1,6 +1,7 @@
 export def main [
   image? = `.update.png`
 ] {
+  clear
   niri msg action move-window-to-monitor-next
   niri msg action fullscreen-window
   niri msg action focus-monitor-next
