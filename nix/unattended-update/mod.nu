@@ -4,12 +4,12 @@ export def main [
   sudo -b fbv $image
   cd /etc/nixos
   try {
-    nix flake update out> /dev/null
+    nix flake update o> /dev/null e> nfu.log
   } catch {
     panic unattended_update::flake_failure
   }
   try {
-      nh os boot out> /dev/null
+      nh os boot o> /dev/null e> nh.log
   } catch {
     pkill sudo
     panic unattended_update::build_failiure
