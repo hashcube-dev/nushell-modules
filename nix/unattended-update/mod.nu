@@ -3,9 +3,13 @@ export def main [
 ] {
   sudo -b fbv $image
   cd /etc/nixos
-  nix flake update
   try {
-      nh os boot
+    nix flake update out> /dev/null
+  } catch {
+    panic unattended_update::flake_failure
+  }
+  try {
+      nh os boot out> /dev/null
   } catch {
     pkill sudo
     panic unattended_update::build_failiure
