@@ -1,17 +1,19 @@
 export def main [
-  image? = `~/.update.png`
+  image? = `.update.png`
 ] {
-  sudo -b fbv $image
+  niri msg action move-window-to-monitor-next
+  niri msg action fullscreen-window
+  niri msg action focus-monitor-next
+  niri msg action spawn -- gwenview -f $image
   cd /etc/nixos
   try {
-    nix flake update -q o> /dev/null e> nfu.log
+    nix flake update
   } catch {
     panic unattended_update::flake_failure
   }
   try {
-      nh os boot -q o> /dev/null e> nh.log
+      nh os boot
   } catch {
-    pkill sudo
     panic unattended_update::build_failiure
   }
   systemctl poweroff
@@ -36,5 +38,8 @@ def panic [code] {
       "\"nice going, Genghis! i bet that will last a long time.\"\n\t- Bill Wurtz"
       "\"that's bullshit. this whole thing is bullshit. that's a scam. fuck the church. here's 95 reasons why.\"\n\t- Martin Luther"
   ]
+  pkill gwenview
+  niri msg action move-window-to-monitor-next
+  niri msg action fullscreen-window
   error make -u {msg: ($messages | get ( random int ..(($messages | length) - 1) ) ) code: $code}
 }
