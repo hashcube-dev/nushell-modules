@@ -1,9 +1,9 @@
 export def main [
-  image? = `~/.update`
+  image? = `~/.update.png`
 ] {
   let display = job spawn {
     try {
-      fbi $image
+      fbv $image
     } catch {
       panic unattended_update::image_failiure
     }
